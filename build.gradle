@@ -1,0 +1,49 @@
+plugins {
+    id 'fabric-loom' version '1.7-SNAPSHOT'
+    id 'maven-publish'
+}
+
+version = '1.0.0'
+group = 'com.dogtracker'
+
+base {
+    archivesName = 'dogtracker'
+}
+
+repositories {
+    // Fabric Maven
+}
+
+loom {
+    splitEnvironmentSourceSets()
+
+    mods {
+        dogtracker {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+fabricApi {
+    configureDataGeneration()
+}
+
+dependencies {
+    // Minecraft ve Fabric versiyonları
+    minecraft "com.mojang:minecraft:1.21.4"
+    mappings "net.fabricmc:yarn:1.21.4+build.8:v2"
+    modImplementation "net.fabricmc:fabric-loader:0.16.9"
+
+    // Fabric API
+    modImplementation "net.fabricmc.fabric-api:fabric-api:0.113.0+1.21.4"
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+}

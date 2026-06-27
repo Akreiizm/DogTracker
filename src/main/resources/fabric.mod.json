@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "dogtracker",
+  "version": "1.0.0",
+  "name": "Dog Tracker",
+  "description": "50 kopek icin: Kopeklerin beslenme ve ciftlesme durumunu parcacikla gosterir.",
+  "authors": ["Senin Adin"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "main": ["com.dogtracker.DogTracker"],
+    "client": ["com.dogtracker.DogTrackerClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "fabric": "*",
+    "minecraft": "~1.21.4"
+  }
+}
